@@ -1,7 +1,9 @@
-var express = require('express');
-var router = express.Router();
+// Routes under /api/recipe. The router handles the request and response;
+// the controller talks to the database through the Recipe model.
+const express = require("express");
+const router = express.Router();
 
-var recipeController = require("./controller/recipeController");
+const recipeController = require("./controller/recipeController");
 
 // Log the details on the server, and send the client a short message
 // (the raw error object can include database details)
@@ -9,9 +11,10 @@ function serverError(res, err) {
   console.error(err);
   res.status(500).json({ message: "Error" });
 }
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.json({index:'index path'});
+
+// GET /api/recipe : the routes in this router
+router.get("/", function (req, res) {
+  res.json({ routes: ["GET /api/recipe/get-all-recipes", "POST /api/recipe/create-recipe"] });
 });
 
 router.get("/get-all-recipes", async function (req, res) {
@@ -22,7 +25,6 @@ router.get("/get-all-recipes", async function (req, res) {
     serverError(res, err);
   }
 });
-
 
 router.post("/create-recipe", async function (req, res) {
   try {
@@ -36,4 +38,5 @@ router.post("/create-recipe", async function (req, res) {
     serverError(res, err);
   }
 });
+
 module.exports = router;
