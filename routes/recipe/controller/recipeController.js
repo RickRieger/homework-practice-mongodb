@@ -1,29 +1,16 @@
 const Recipe = require("../model/Recipe");
 
-
+// Mongoose 7 and later return promises instead of taking callbacks, so
+// each function returns the promise and the router awaits it.
 module.exports = {
-  getAllRecipes: function (callback) {
-    Recipe.find({}, function (err, payload) {
-      if (err) {
-        callback(err, null);
-      } else {
-        callback(null, payload);
-      }
-    });
+  getAllRecipes: function () {
+    return Recipe.find({});
   },
 
-  createRecipe: function (body, callback) {
+  createRecipe: function (body) {
     let createdRecipe = new Recipe({
       recipeName: body.recipeName,
     });
-
-    createdRecipe.save(function (err, payload) {
-      if (err) {
-        callback(err, null);
-      } else {
-        callback(null, payload);
-      }
-    });
+    return createdRecipe.save();
   },
-  
-}
+};

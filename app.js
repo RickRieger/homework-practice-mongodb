@@ -5,10 +5,7 @@ var logger = require('morgan');
 const mongoose = require("mongoose");
 
 mongoose
-  .connect("mongodb://localhost:27017/express-mongodb-intro", {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+  .connect("mongodb://localhost:27017/express-mongodb-intro")
   .then(() => {
     console.log(`MONGODB CONNECTED`);
   })

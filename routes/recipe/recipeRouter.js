@@ -7,24 +7,22 @@ router.get('/', function(req, res, next) {
   res.json({index:'index path'});
 });
 
-router.get("/get-all-recipes", function (req, res) {
-  recipeController.getAllRecipes(function (err, payload) {
-    if (err) {
-      res.status(500).json({ message: "Error", error: err });
-    } else {
-      res.json({ message: "success", data: payload });
-    }
-  });
+router.get("/get-all-recipes", async function (req, res) {
+  try {
+    const payload = await recipeController.getAllRecipes();
+    res.json({ message: "success", data: payload });
+  } catch (err) {
+    res.status(500).json({ message: "Error", error: err });
+  }
 });
 
 
-router.post("/create-recipe", function (req, res) {
-  recipeController.createRecipe(req.body, function (err, payload) {
-    if (err) {
-      res.status(500).json({ message: "Error", error: err });
-    } else {
-      res.json({ message: "success", data: payload });
-    }
-  });
+router.post("/create-recipe", async function (req, res) {
+  try {
+    const payload = await recipeController.createRecipe(req.body);
+    res.json({ message: "success", data: payload });
+  } catch (err) {
+    res.status(500).json({ message: "Error", error: err });
+  }
 });
 module.exports = router;
