@@ -2,17 +2,8 @@ var createError = require('http-errors');
 var express = require('express');
 var logger = require('morgan');
 
-const mongoose = require("mongoose");
-
-mongoose
-  .connect("mongodb://localhost:27017/express-mongodb-intro")
-  .then(() => {
-    console.log(`MONGODB CONNECTED`);
-  })
-  .catch(function (e) {
-    console.log(e);
-  });
-
+// The MongoDB connection is made in bin/www (npm start), not here, so
+// the tests can load the app and connect to their own test database.
 
 var indexRouter = require('./routes/index');
 var recipeRouter = require('./routes/recipe/recipeRouter');
