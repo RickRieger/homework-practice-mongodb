@@ -40,15 +40,22 @@ app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
+// error handler. Express Generator's version rendered an "error" view,
+// but this app has no views or view engine, so it answers in JSON.
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
-
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error');
+  const status = err.status || 500;
+  if (status >= 500) {
+    console.error(err);
+  }
+  let message = "Something went wrong on the server";
+  if (status === 404) {
+    message = `Nothing at ${req.method} ${req.originalUrl}`;
+  } else if (err.type === "entity.parse.failed") {
+    message = "The request body isn't valid JSON";
+  } else if (err.expose) {
+    message = err.message;
+  }
+  res.status(status).json({ message });
 });
 
 module.exports = app;
