@@ -78,6 +78,12 @@ On **GitHub Actions**, the workflow starts MongoDB 7 as a service, so all seven 
 
 ## Cleanup log
 
+### 2026-12-15
+
+**Mongoose 8 to 9**
+
+*Why:* in December 2026, new advisories were published for the MongoDB driver that Mongoose 8 uses (`npm audit` counted 2 critical). They're fixed only in driver 7.8 and later, which Mongoose 9 uses, so Mongoose went from 8 to 9. The code needed no changes. `package.json` now says Mongoose 9 needs Node 20.19 or later, and GitHub Actions runs the tests on Node 22, since Node 20 has reached end of life. Now 0 advisories again.
+
 ### 2026-12-03
 
 My two commits on May 25, 2021, both named "initial", built the model, controller and router, and saving and listing recipes worked. This repo had no README. Most of the issues came from the Express Generator starter code and from packages that had aged.
